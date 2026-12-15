@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Yojana Mitra AI - मोरीज़ योजना मित्र AI</title>
+  <style>
+    :root {
+      --primary-blue: #1e3a8a;
+      --dark-blue: #0f172a;
+      --saffron: #f97316;
+      --saffron-hover: #ea580c;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue));
+      color: var(--white);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      z-index: 20;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+    }
+
+    .brand-badge {
+      background: var(--saffron);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.2s;
+    }
+
+    .hdr-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .hdr-btn.alert-btn { background: var(--danger); border-color: #fca5a5; }
+    .hdr-btn.info-btn { background: var(--saffron); border-color: #fdba74; }
+
+    .quick-bar-wrapper {
+      background: var(--white);
+      border-bottom: 1px solid var(--border-color);
+      padding: 8px 10px;
+      z-index: 15;
+    }
+
+    .quick-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .quick-bar::-webkit-scrollbar { display: none; }
+
+    .q-btn {
+      background: #eff6ff;
+      color: var(--primary-blue);
+      border: 1px solid #bfdbfe;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.2s;
+    }
+
+    .q-btn:hover, .q-btn:active {
+      background: var(--primary-blue);
+      color: #fff;
+    }
+
+    .main-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .chat-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg-light);
+    }
+
+    .privacy-strip {
+      background: #ecfdf5;
+      color: #065f46;
+      font-size: 11.5px;
+      text-align: center;
+      padding: 4px 8px;
+      border-bottom: 1px solid #a7f3d0;
+      font-weight: 500;
+    }
+
+    .chat-box {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+
+    .msg {
+      max-width: 88%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 16px;
+      line-height: 1.6;
+      word-wrap: break-word;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .msg.bot {
+      background: var(--white);
+      color: var(--text-main);
+      align-self: flex-start;
+      border: 1px solid var(--border-color);
+      border-top-left-radius: 4px;
+    }
+
+    .msg.user {
+      background: var(--primary-blue);
+      color: var(--white);
+      align-self: flex-end;
+      border-top-right-radius: 4px;
+    }
+
+    .msg-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .act-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .act-btn:hover { background: #e2e8f0; }
+
+    .official-links {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .official-links a {
+      display: inline-block;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .file-preview-bar {
+      display: none;
+      background: #eff6ff;
+      padding: 8px 14px;
+      border-top: 1px solid #bfdbfe;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary-blue);
+    }
+
+    .bottom-dock {
+      background: var(--white);
+      border-top: 1px solid var(--border-color);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .input-row input {
+      flex: 1;
+      padding: 12px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .input-row input:focus { border-color: var(--primary-blue); }
+
+    .send-btn {
+      background: var(--saffron);
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .send-btn:hover { background: var(--saffron-hover); }
+
+    .four-big-btns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .big-action-btn {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--dark-blue);
+      transition: 0.2s;
+    }
+
+    .big-action-btn span.icon { font-size: 20px; }
+    .big-action-btn:hover { background: #eff6ff; border-color: var(--primary-blue); }
+
+    .big-action-btn.recording {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    .avatar-floating-btn {
+      position: fixed;
+      right: 14px;
+      bottom: 135px;
+      background: linear-gradient(135deg, var(--saffron), #ea580c);
+      color: #fff;
+      border: 2px solid #fff;
+      padding: 10px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.45);
+      cursor: pointer;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .avatar-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .avatar-card {
+      background: var(--white);
+      width: 100%;
+      max-width: 380px;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .avatar-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .avatar-stage {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 12px;
+      background: radial-gradient(circle, #dbeafe 0%, #eff6ff 100%);
+      border-radius: 50%;
+      border: 4px solid var(--primary-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .avatar-head {
+      transform-origin: 50% 80%;
+      transition: transform 0.3s ease;
+    }
+
+    .listening .avatar-head {
+      animation: headNod 1.2s infinite ease-in-out;
+    }
+
+    @keyframes headNod {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(3px); }
+    }
+
+    .speaking .avatar-mouth {
+      animation: lipSync 0.25s infinite alternate;
+      transform-origin: center;
+    }
+
+    @keyframes lipSync {
+      0% { ry: 2.5; }
+      100% { ry: 8.5; }
+    }
+
+    .avatar-status {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 8px;
+    }
+
+    .avatar-subtitle {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--text-main);
+      min-height: 60px;
+      max-height: 120px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .avatar-mic-btn {
+      background: var(--primary-blue);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+background: rgba(15, 23, 42, 0.65);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--white);
+      width: 100%;
+      max-width: 500px;
+      max-height: 85dvh;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .modal-header {
+      background: var(--primary-blue);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .modal-header button {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .state-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .state-item {
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .state-item:hover { background: #eff6ff; border-color: var(--primary-blue); }
+
+    .legal-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    .legal-tab-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .legal-tab-btn.active {
+      background: var(--primary-blue);
+      color: #fff;
+      border-color: var(--primary-blue);
+    }
+
+    .typing-dots {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .avatar-floating-btn { bottom: 110px; right: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">
+      🇮🇳 Yojana Mitra AI <span class="brand-badge">Mori Henil</span>
+    </div>
+    <div class="header-controls">
+      <button class="hdr-btn" onclick="openModal('stateModal')">📍 <span id="selectedStateLabel">राज्य चुनें</span></button>
+      <button class="hdr-btn" onclick="toggleLanguage()">🌐 <span id="langLabel">Auto (हिंदी/En)</span></button>
+      <button class="hdr-btn alert-btn" onclick="openModal('helpModal')">🚨 अधिकारी मदद</button>
+      <button class="hdr-btn info-btn" onclick="openModal('infoModal')">ℹ️ जानकारी</button>
+    </div>
+  </header>
+
+  <div class="quick-bar-wrapper">
+    <div class="quick-bar">
+      <button class="q-btn" onclick="quickAsk('मेरे पूरे परिवार की सरकारी योजनाओं का कुल लाभ और पैसा कैलकुलेट करके बताएं।')">💰 परिवार लाभ कैलकुलेटर</button>
+      <button class="q-btn" onclick="quickAsk('मुझे सरकारी दफ़्तर जाने से पहले अपने कागज़ (आधार, आय, जाति, मार्कशीट) चेक करने हैं ताकि फॉर्म रिजेक्ट न हो। क्या-क्या चेक करूँ?')">🔍 कागज़ चेक करें</button>
+      <button class="q-btn" onclick="quickAsk('मुझे सरकारी अधिकारी की देरी या काम न होने पर शिकायत पत्र या RTI आवेदन लिखना है। कृपया मदद करें।')">📝 शिकायत / RTI लिखें</button>
+      <button class="q-btn" onclick="quickAsk('किसान योजनाओं (खेती, बीज, सब्सिडी और पीएम किसान) की ताज़ा जानकारी दें।')">🌾 किसान योजनाएँ</button>
+      <button class="q-btn" onclick="quickAsk('स्कूल और कॉलेज के छात्रों के लिए सरकारी छात्रवृत्ति (Scholarship) योजनाओं की जानकारी दें।')">🎓 छात्रवृत्ति (पढ़ाई)</button>
+      <button class="q-btn" onclick="quickAsk('स्वास्थ्य व बीमा योजनाओं (मुफ्त इलाज, आयुष्मान कार्ड और दवाइयों) की जानकारी दें।')">🏥 स्वास्थ्य व बीमा</button>
+      <button class="q-btn" onclick="quickAsk('पक्का घर बनाने के लिए सरकारी आवास योजना की पात्रता और लाभ बताएं।')">🏠 आवास योजना</button>
+      <button class="q-btn" onclick="quickAsk('महिला सशक्तिकरण के लिए सरकारी सहायता राशि और विशेष योजनाओं की जानकारी दें।')">👩 महिला सशक्तिकरण</button>
+      <button class="q-btn" onclick="quickAsk('बुज़ुर्ग, वृद्धावस्था, विधवा और दिव्यांग पेंशन योजनाओं की जानकारी दें।')">👴 बुज़ुर्ग व पेंशन</button>
+      <button class="q-btn" onclick="quickAsk('नया काम शुरू करने के लिए रोज़गार व बिना गारंटी सरकारी लोन योजनाओं की जानकारी दें।')">💼 रोज़गार व लोन</button>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="chat-section">
+      <div class="privacy-strip">
+        🔒 Zero-Storage गारंटी: आपके दस्तावेज़ किसी सर्वर पर सेव नहीं होते, चैट बंद करते ही हमेशा के लिए डिलीट हो जाते हैं।
+      </div>
+
+      <div class="chat-box" id="chatBox">
+        <div class="msg bot">
+          <div>
+            नमस्ते! मैं हूँ आपका <strong>'योजना मित्र AI'</strong> 🇮🇳<br><br>
+            भारत सरकार और सभी राज्यों की सरकारी योजनाओं का आपका डिजिटल साथी। यहाँ आप किसी भी सरकारी योजना—चाहे वह शिक्षा, स्वास्थ्य, कृषि (किसान), रोजगार, आवास, महिला सशक्तिकरण या व्यापार से जुड़ी हो—उसके लाभ, नियम और ऑनलाइन आवेदन की प्रक्रिया आसानी से जान सकते हैं।<br><br>
+            <strong>अपनी जरूरत लिखें या योजना का नाम पूछें!</strong>
+          </div>
+          <div class="msg-actions">
+            <button class="act-btn" onclick="speakText(this.parentElement.previousElementSibling.innerText)">🔊 सुनें</button>
+            <button class="act-btn" onclick="this.innerText='👍 धन्यवाद!'">👍</button>
+            <button class="act-btn" onclick="this.innerText='👎 नोट किया'">👎</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="file-preview-bar" id="filePreviewBar">
+        <span id="fileNameText">📎 फाइल चुनी गई</span>
+        <button onclick="clearFile()" style="background:none;border:none;color:#dc2626;font-weight:700;cursor:pointer;">✖ हटाएं</button>
+      </div>
+
+      <div class="bottom-dock">
+        <div class="input-row">
+          <input type="text" id="userInput" placeholder="यहाँ अपनी भाषा में लिखें या योजना पूछें..." onkeypress="if(event.key==='Enter') sendMessage()" />
+          <button class="send-btn" onclick="sendMessage()">भेजें ➤</button>
+        </div>
+
+        <div class="four-big-btns">
+          <button class="big-action-btn" id="micBtn" onclick="startVoiceInput(false)">
+            <span class="icon">🎤</span>
+            <span>बोलें</span>
+          </button>
+          <button class="big-action-btn" onclick="document.getElementById('cameraInput').click()">
+            <span class="icon">📷</span>
+            <span>फोटो लें</span>
+          </button>
+          <button class="big-action-btn" onclick="document.getElementById('pdfInput').click()">
+            <span class="icon">📄</span>
+            <span>PDF भेजें</span>
+          </button>
+          <button class="big-action-btn" onclick="document.getElementById('userInput').focus()">
+            <span class="icon">⌨️</span>
+            <span>लिखें</span>
+          </button>
+        </div>
+
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleFileSelect(event)" />
+        <input type="file" id="pdfInput" accept="application/pdf,image/*" style="display:none" onchange="handleFileSelect(event)" />
+      </div>
+    </div>
+  </div>
+
+  <button class="avatar-floating-btn" onclick="openAvatar()">
+    🤖 Mori Henil से बात करें
+  </button>
+  <div class="avatar-drawer" id="avatarDrawer">
+    <div class="avatar-card" id="avatarCard">
+      <button class="avatar-close" onclick="closeAvatar()">✖</button>
+      <h3 style="color:var(--primary-blue); margin-bottom:4px;">मोरी हेनिल (Mori Henil)</h3>
+      <div class="avatar-status" id="avatarStatus">तैयार हूँ...</div>
+
+      <div class="avatar-stage">
+        <svg viewBox="0 0 120 120" width="140" height="140">
+          <path d="M25,115 C25,90 95,90 95,115" fill="#1e3a8a" />
+          <path d="M50,92 L60,108 L70,92" fill="#f97316" />
+          <g class="avatar-head">
+            <rect x="52" y="76" width="16" height="18" rx="4" fill="#f5cba7" />
+            <circle cx="60" cy="52" r="26" fill="#fad7a0" />
+            <path d="M34,48 C34,24 86,24 86,48 C82,34 38,34 34,48 Z" fill="#0f172a" />
+            <rect x="40" y="44" width="16" height="11" rx="3" fill="none" stroke="#1e3a8a" stroke-width="2" />
+            <rect x="64" y="44" width="16" height="11" rx="3" fill="none" stroke="#1e3a8a" stroke-width="2" />
+            <line x1="56" y1="49" x2="64" y2="49" stroke="#1e3a8a" stroke-width="2" />
+            <circle cx="48" cy="49.5" r="2.5" fill="#0f172a" />
+            <circle cx="72" cy="49.5" r="2.5" fill="#0f172a" />
+            <ellipse cx="60" cy="67" rx="7" ry="2.5" fill="#dc2626" class="avatar-mouth" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="avatar-subtitle" id="avatarSubtitle">
+        नमस्ते! मेरा नाम मोरी हेनिल है। मैं आपको भारत और सभी राज्यों की सरकारी योजनाओं के बारे में बिल्कुल सही और सटीक जानकारी दूँगा, और आपके कागज़ों से लेकर आवेदन तक पूरी मदद करूँगा। बोलिए, आज मैं आपकी क्या सेवा कर सकता हूँ?
+      </div>
+
+      <button class="avatar-mic-btn" id="avatarMicBtn" onclick="startVoiceInput(true)">
+        🎤 बोलकर पूछें (अपनी भाषा में)
+      </button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="stateModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>📍 अपना राज्य / केंद्र शासित प्रदेश चुनें</span>
+        <button onclick="closeModal('stateModal')">✖</button>
+      </div>
+      <div class="modal-body">
+        <div class="state-grid" id="stateListContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="helpModal">
+    <div class="modal-box">
+      <div class="modal-header" style="background:#dc2626;">
+        <span>🚨 अधिकारी मदद व शिकायत शील्ड</span>
+        <button onclick="closeModal('helpModal')">✖</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom:10px;"><strong>यदि कोई अधिकारी काम लटकाए या रिश्वत मांगे:</strong></p>
+        <ul style="padding-left:18px; margin-bottom:14px;">
+          <li><strong>रिश्वत विरोधी हेल्पलाइन (ACB):</strong> <code>1064</code> पर तुरंत कॉल करें।</li>
+          <li><strong>केंद्रीय शिकायत पोर्टल (CPGRAMS):</strong> <code>pgportal.gov.in</code></li>
+          <li><strong>गुजरात मुख्यमंत्री शिकायत (SWAGAT):</strong> <code>swagat.gujarat.gov.in</code></li>
+          <li><strong>राष्ट्रीय नागरिक हेल्पलाइन:</strong> <code>1800-11-1555</code></li>
+        </ul>
+        <button class="send-btn" style="width:100%;" onclick="closeModal('helpModal'); quickAsk('मेरे काम में अधिकारी देरी कर रहा है। कृपया मेरे लिए एक सख्त सरकारी शिकायत पत्र और RTI आवेदन तैयार करें।')">
+          📝 1-क्लिक में शिकायत / RTI पत्र लिखवाएं
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="infoModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>ℹ️ Yojana Mitra AI - जानकारी</span>
+        <button onclick="closeModal('infoModal')">✖</button>
+      </div>
+      <div class="modal-body">
+        <div class="legal-tabs">
+          <button class="legal-tab-btn active" onclick="showLegalTab('about', this)">About Us</button>
+          <button class="legal-tab-btn" onclick="showLegalTab('privacy', this)">Privacy Policy</button>
+          <button class="legal-tab-btn" onclick="showLegalTab('disclaimer', this)">Disclaimer</button>
+          <button class="legal-tab-btn" onclick="showLegalTab('contact', this)">Contact Us</button>
+        </div>
+        <div id="legalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const indianStates = [
+      "सभी राज्य (भारत सरकार)", "गुजरात (Gujarat)", "महाराष्ट्र (Maharashtra)", "राजस्थान (Rajasthan)",
+      "मध्य प्रदेश (Madhya Pradesh)", "उत्तर प्रदेश (Uttar Pradesh)", "बिहार (Bihar)", "दिल्ली (Delhi)",
+      "हरियाणा (Haryana)", "पंजाब (Punjab)", "छत्तीसगढ़ (Chhattisgarh)", "झारखंड (Jharkhand)",
+      "पश्चिम बंगाल (West Bengal)", "उत्तराखंड (Uttarakhand)", "हिमाचल प्रदेश (Himachal Pradesh)",
+      "कर्नाटक (Karnataka)", "तमिलनाडु (Tamil Nadu)", "तेलंगाना (Telangana)", "आंध्र प्रदेश (Andhra Pradesh)",
+      "केरल (Kerala)", "ओडिशा (Odisha)", "असम (Assam)", "गोवा (Goa)", "जम्मू और कश्मीर (J&K)",
+      "लद्दाख (Ladakh)", "चंडीगढ़ (Chandigarh)", "अरुणाचल प्रदेश", "मणिपुर", "मेघालय", "मिज़ोरम",
+      "नागालैंड", "सिक्किम", "त्रिपुरा", "अंडमान और निकोबार", "दादरा और नगर हवेली एवं दमन और दीव", "लक्षद्वीप", "पुदुचेरी"
+    ];
+
+    let selectedState = "सभी राज्य (भारत सरकार)";
+    let selectedLanguage = "Auto (हिंदी / English / गुजराती)";
+    let chatHistory = [];
+    let currentFileBase64 = null;
+    let currentFileMime = null;
+    let isAvatarMode = false;
+
+    const stateContainer = document.getElementById('stateListContainer');
+    indianStates.forEach(st => {
+      const btn = document.createElement('button');
+      btn.className = 'state-item';
+      btn.innerText = st;
+      btn.onclick = () => {
+        selectedState = st;
+        document.getElementById('selectedStateLabel').innerText = st.split(' ')[0];
+        closeModal('stateModal');
+      };
+      stateContainer.appendChild(btn);
+    });
+
+    const legalPages = {
+      about: `<h4>1. About Us (हमारे बारे में)</h4><p><strong>Yojana Mitra AI</strong> भारत सरकार और सभी राज्यों की सरकारी योजनाओं की सटीक और सरल जानकारी देने वाला एक डिजिटल AI सहायक है। इसकी शुरुआत <strong>हेनिल मोरी (Henil Mori)</strong> द्वारा इस उद्देश्य से की गई है कि देश के हर नागरिक—चाहे वह किसान हो, छात्र हो, महिला हो या बुज़ुर्ग—को बिना किसी परेशानी के सरकारी योजनाओं की पात्रता, जरूरी दस्तावेज़ और आवेदन प्रक्रिया की सही जानकारी अपनी भाषा में मिल सके।</p>`,
+      privacy: `<h4>2. Privacy Policy (प्राइवेसी पॉलिसी)</h4><p><strong>Yojana Mitra AI</strong> पर आपकी निजता (Privacy) हमारी सबसे बड़ी प्राथमिकता है। हम <strong>Zero-Storage Policy</strong> का पालन करते हैं—अर्थात आपके द्वारा जांच के लिए अपलोड किए गए कोई भी दस्तावेज़ (जैसे आधार कार्ड, आय प्रमाण पत्र या PDF) हमारे किसी भी सर्वर या डेटाबेस पर सेव नहीं किए जाते। चैट बंद करते ही आपका डेटा स्थायी रूप से हट जाता है। (भविष्य में इस सेवा को नि:शुल्क बनाए रखने के लिए वेबसाइट पर Google AdSense के विज्ञापन दिखाए जा सकते हैं।)</p>`,
+      disclaimer: `<h4>3. Disclaimer (अस्वीकरण)</h4><p><strong>Yojana Mitra AI</strong> कोई आधिकारिक सरकारी वेबसाइट नहीं है और न ही इसका किसी सरकारी विभाग या मंत्रालय से सीधा संबंध है। यह एक स्वतंत्र AI-आधारित जानकारी मंच है। हम आधिकारिक सरकारी स्रोतों (.gov.in) से सटीक जानकारी देने का पूरा प्रयास करते हैं, फिर भी किसी भी योजना में आवेदन करने से पहले संबंधित विभाग की आधिकारिक वेबसाइट पर नियमों की पुष्टि अवश्य करें।</p>`,
+      contact: `<h4>4. Contact Us (संपर्क करें)</h4><p>यदि आपको किसी योजना की जानकारी में कोई सुधार सुझाना है, तकनीकी सहायता चाहिए, या कोई सवाल पूछना है, तो आप हमें इस ईमेल पर संपर्क कर सकते हैं:<br><br>📧 <strong><a href="mailto:morihenil26@gmail.com">morihenil26@gmail.com</a></strong><br><br>हम 24 से 48 घंटों के भीतर जवाब देने का प्रयास करेंगे।</p>`
+    };
+
+    function showLegalTab(key, btnEl) {
+      document.querySelectorAll('.legal-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('legalContent').innerHTML = legalPages[key];
+    }
+    showLegalTab('about');
+
+    const langModes = ["Auto (हिंदी / En)", "हिंदी (Hindi)", "English", "ગુજરાતી (Gujarati)"];
+    let langIdx = 0;
+    function toggleLanguage() {
+      langIdx = (langIdx + 1) % langModes.length;
+      selectedLanguage = langModes[langIdx];
+      document.getElementById('langLabel').innerText = selectedLanguage;
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const result = e.target.result;
+        currentFileBase64 = result.split(',')[1];
+        currentFileMime = file.type;
+        document.getElementById('fileNameText').innerText = `📎 संलग्न: ${file.name}`;
+        document.getElementById('filePreviewBar').style.display = 'flex';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearFile() {
+      currentFileBase64 = null;
+      currentFileMime = null;
+      document.getElementById('cameraInput').value = '';
+      document.getElementById('pdfInput').value = '';
+      document.getElementById('filePreviewBar').style.display = 'none';
+    }
+
+    function quickAsk(promptText) {
+      document.getElementById('userInput').value = promptText;
+      sendMessage();
+    }
+
+    function formatReply(text) {
+      return text
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    }
+
+    async function sendMessage(customText = null) {
+      const inputEl = document.getElementById('userInput');
+      const text = customText !== null ? customText : inputEl.value.trim();
+      if (!text && !currentFileBase64) return;
+
+      const chatBox = document.getElementById('chatBox');
+
+      const userDiv = document.createElement('div');
+      userDiv.className = 'msg user';
+userDiv.innerText = text || '📄 दस्तावेज़ भेजा गया है (जाँच करें)';
+      chatBox.appendChild(userDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      if (customText === null) inputEl.value = '';
+
+      const loadingDiv = document.createElement('div');
+      loadingDiv.className = 'msg bot typing-dots';
+      loadingDiv.innerText = '🔍 सरकारी पोर्टल (.gov.in) और नियमों की जाँच हो रही है...';
+      chatBox.appendChild(loadingDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      if (isAvatarMode) {
+        document.getElementById('avatarStatus').innerText = 'सोच रहा हूँ...';
+      }
+
+      const payload = {
+        message: text,
+        history: chatHistory.slice(-6),
+        state: selectedState,
+        language: selectedLanguage,
+        fileData: currentFileBase64,
+        fileMimeType: currentFileMime
+      };
+
+      clearFile();
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        chatBox.removeChild(loadingDiv);
+
+        if (!res.ok) {
+          throw new Error(data.error || 'सर्वर से संपर्क नहीं हो पाया।');
+        }
+
+        const reply = data.reply;
+        chatHistory.push({ role: 'user', text: text || 'Document uploaded' });
+        chatHistory.push({ role: 'model', text: reply });
+
+        const botDiv = document.createElement('div');
+        botDiv.className = 'msg bot';
+
+        let linksHtml = '';
+        if (data.links && data.links.length > 0) {
+          linksHtml = '<div class="official-links"><strong>🔗 आधिकारिक सरकारी लिंक:</strong>' +
+            data.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">🌐 ${l.title}</a>`).join('') +
+            '</div>';
+        }
+
+        botDiv.innerHTML = `
+          <div class="bot-text">${formatReply(reply)}</div>
+          ${linksHtml}
+          <div class="msg-actions">
+            <button class="act-btn" onclick="speakText(this.parentElement.parentElement.querySelector('.bot-text').innerText)">🔊 सुनें</button>
+            <button class="act-btn" onclick="this.innerText='👍 उपयोगी'">👍</button>
+            <button class="act-btn" onclick="this.innerText='👎 सुधारेंगे'">👎</button>
+          </div>
+        `;
+
+        chatBox.appendChild(botDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        if (isAvatarMode) {
+          document.getElementById('avatarSubtitle').innerText = reply;
+          speakText(reply, true);
+        }
+
+      } catch (err) {
+        if (loadingDiv.parentNode) chatBox.removeChild(loadingDiv);
+        const errDiv = document.createElement('div');
+        errDiv.className = 'msg bot';
+        errDiv.style.borderColor = '#fca5a5';
+        errDiv.innerText = '⚠️ ' + err.message;
+        chatBox.appendChild(errDiv);
+      }
+    }
+
+    function speakText(text, animateAvatar = false) {
+      if (!('speechSynthesis' in window)) {
+        alert('आपके ब्राउज़र में बोलने (TTS) की सुविधा उपलब्ध नहीं है।');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const cleanText = text.replace(/[*#_`]/g, '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = selectedLanguage.includes('English') ? 'en-IN' : 'hi-IN';
+      utterance.rate = 0.95;
+
+      const avatarCard = document.getElementById('avatarCard');
+      const avatarStatus = document.getElementById('avatarStatus');
+
+      utterance.onstart = () => {
+        if (animateAvatar && avatarCard) {
+          avatarCard.classList.add('speaking');
+          avatarStatus.innerText = 'बोल रहा हूँ...';
+        }
+      };
+
+      utterance.onend = () => {
+        if (avatarCard) {
+          avatarCard.classList.remove('speaking');
+          avatarStatus.innerText = 'तैयार हूँ...';
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function startVoiceInput(fromAvatar = false) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert('आपके ब्राउज़र में बोलकर लिखने (Voice Input) की सुविधा सपोर्ट नहीं करती। कृपया Chrome उपयोग करें।');
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = selectedLanguage.includes('English') ? 'en-IN' : (selectedLanguage.includes('ગુજરાતી') ? 'gu-IN' : 'hi-IN');
+      recognition.interimResults = false;
+
+      const micBtn = document.getElementById('micBtn');
+      const avatarCard = document.getElementById('avatarCard');
+      const avatarStatus = document.getElementById('avatarStatus');
+
+      recognition.onstart = () => {
+        if (fromAvatar) {
+          avatarCard.classList.add('listening');
+          avatarStatus.innerText = 'सुन रहा हूँ... बोलिए';
+        } else {
+          micBtn.classList.add('recording');
+        }
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        if (fromAvatar) {
+          document.getElementById('avatarSubtitle').innerText = 'आपने कहा: ' + transcript;
+        }
+        sendMessage(transcript);
+      };
+
+      recognition.onerror = () => {
+        alert('आवाज़ साफ़ सुनाई नहीं दी, कृपया दोबारा बोलें।');
+      };
+
+      recognition.onend = () => {
+        micBtn.classList.remove('recording');
+        if (avatarCard) {
+          avatarCard.classList.remove('listening');
+          if (!avatarCard.classList.contains('speaking')) {
+            avatarStatus.innerText = 'तैयार हूँ...';
+          }
+        }
+      };
+
+      recognition.start();
+    }
+
+    function openAvatar() {
+      isAvatarMode = true;
+      document.getElementById('avatarDrawer').style.display = 'flex';
+      const introText = document.getElementById('avatarSubtitle').innerText;
+      speakText(introText, true);
+    }
+
+    function closeAvatar() {
+      isAvatarMode = false;
+      window.speechSynthesis.cancel();
+      document.getElementById('avatarCard').classList.remove('speaking', 'listening');
+      document.getElementById('avatarDrawer').style.display = 'none';
+    }
+  </script>
+</body>
+  </html>
