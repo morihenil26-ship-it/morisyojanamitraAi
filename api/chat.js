@@ -58,7 +58,7 @@ export default async function handler(req, res) {
     });
 
     const host = 'generativelanguage.' + 'googleapis.com';
-    const path = '/v1beta/models/gemini-2.5-flash:generateContent';
+    const path = '/v1beta/models/gemini-3.5-flash-lite:generateContent';
     const endpoint = `https://${host}${path}?key=${apiKey}`;
 
     const response = await fetch(endpoint, {
